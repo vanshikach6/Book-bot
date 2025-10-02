@@ -1,0 +1,4222 @@
+{
+  "name": "Book Bot-action",
+  "type": "action",
+  "counts": {
+    "actions": 5,
+    "intents": 2,
+    "entities": 18,
+    "data_types": 1,
+    "collections": 0,
+    "global_variables": 0
+  },
+  "status": "Available",
+  "language": "en",
+  "skill_id": "bdae8bbd-1fc3-41c0-8938-6a275935e2ee",
+  "workspace": {
+    "actions": [
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "digression_failure",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "Sorry I couldn't confirm if you wanted to return to previous topic, let me connect to an agent."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "connect_to_agent",
+              "response": {
+                "transfer_info": {
+                  "target": {}
+                },
+                "agent_available": {
+                  "message": "Let's send you to an available agent."
+                },
+                "agent_unavailable": {
+                  "message": "There are no agents available at this time. When one becomes available, we'll connect you."
+                },
+                "message_to_human_agent": ""
+              }
+            },
+            "variable": "digression_failure",
+            "condition": {
+              "eq": [
+                {
+                  "system_variable": "fallback_reason"
+                },
+                {
+                  "scalar": "Failed to confirm topic return"
+                }
+              ]
+            },
+            "next_step": "step_001"
+          },
+          {
+            "step": "step_001",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "I'm afraid I don't understand. I can connect you to an agent."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "connect_to_agent",
+              "response": {
+                "transfer_info": {
+                  "target": {}
+                },
+                "agent_available": {
+                  "message": "Let's send you to an available agent."
+                },
+                "agent_unavailable": {
+                  "message": "There are no agents available at this time. When one becomes available, we'll connect you."
+                },
+                "message_to_human_agent": ""
+              }
+            },
+            "variable": "step_001",
+            "condition": {
+              "eq": [
+                {
+                  "system_variable": "fallback_reason"
+                },
+                {
+                  "scalar": "Step validation failed"
+                }
+              ]
+            },
+            "next_step": "step_002"
+          },
+          {
+            "step": "step_002",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "Sorry I couldn't assist you. I will connect you to an agent right away."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "connect_to_agent",
+              "response": {
+                "transfer_info": {
+                  "target": {}
+                },
+                "agent_available": {
+                  "message": "Let's send you to an available agent."
+                },
+                "agent_unavailable": {
+                  "message": "There are no agents available at this time. When one becomes available, we'll connect you."
+                },
+                "message_to_human_agent": ""
+              }
+            },
+            "variable": "step_002",
+            "condition": {
+              "eq": [
+                {
+                  "system_variable": "fallback_reason"
+                },
+                {
+                  "scalar": "Agent requested"
+                }
+              ]
+            },
+            "next_step": "step_003"
+          },
+          {
+            "step": "step_003",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "I am afraid I do not understand what you are asking, let me connect you to an agent."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "connect_to_agent",
+              "response": {
+                "transfer_info": {
+                  "target": {}
+                },
+                "agent_available": {
+                  "message": "Let's send you to an available agent."
+                },
+                "agent_unavailable": {
+                  "message": "There are no agents available at this time. When one becomes available, we'll connect you."
+                },
+                "message_to_human_agent": ""
+              }
+            },
+            "variable": "step_003",
+            "condition": {
+              "eq": [
+                {
+                  "system_variable": "fallback_reason"
+                },
+                {
+                  "scalar": "No action matches"
+                }
+              ]
+            },
+            "next_step": "step_004"
+          },
+          {
+            "step": "step_004",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "It seems this conversation would be best managed by a human agent. Let me connect you to one of our agents."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "connect_to_agent",
+              "response": {
+                "transfer_info": {
+                  "target": {}
+                },
+                "agent_available": {
+                  "message": "Let's send you to an available agent."
+                },
+                "agent_unavailable": {
+                  "message": "There are no agents available at this time. When one becomes available, we'll connect you."
+                },
+                "message_to_human_agent": ""
+              }
+            },
+            "variable": "step_004",
+            "condition": {
+              "eq": [
+                {
+                  "system_variable": "fallback_reason"
+                },
+                {
+                  "scalar": "Danger word detected"
+                }
+              ]
+            },
+            "next_step": "step_005"
+          },
+          {
+            "step": "step_005",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "It seems this conversation would be best managed by a human agent. Let me connect you to one of our agents."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "connect_to_agent",
+              "response": {
+                "transfer_info": {
+                  "target": {}
+                },
+                "agent_available": {
+                  "message": "Let's send you to an available agent."
+                },
+                "agent_unavailable": {
+                  "message": "There are no agents available at this time. When one becomes available, we'll connect you."
+                },
+                "message_to_human_agent": ""
+              }
+            },
+            "variable": "step_005",
+            "condition": {
+              "eq": [
+                {
+                  "system_variable": "fallback_reason"
+                },
+                {
+                  "scalar": "Profanity detected"
+                }
+              ]
+            }
+          }
+        ],
+        "title": "Fallback",
+        "action": "fallback",
+        "boosts": [],
+        "handlers": [],
+        "condition": {
+          "intent": "fallback_connect_to_agent"
+        },
+        "variables": [
+          {
+            "title": "Topic return failed",
+            "variable": "digression_failure",
+            "data_type": "any"
+          },
+          {
+            "title": "I'm afraid I don't understand. I can connect you to an agent.",
+            "variable": "step_001",
+            "data_type": "any"
+          },
+          {
+            "title": "Sorry I couldn't assist you. I will connect you to an agent righ",
+            "variable": "step_002",
+            "data_type": "any"
+          },
+          {
+            "title": "I am afraid I do not understand what you are asking, let me conn",
+            "variable": "step_003",
+            "data_type": "any"
+          },
+          {
+            "title": "It seems this conversation would be best managed",
+            "variable": "step_004",
+            "data_type": "any"
+          },
+          {
+            "title": "Profanity - It seems this conversation",
+            "variable": "step_005",
+            "data_type": "any"
+          }
+        ],
+        "next_action": "run_always",
+        "disambiguation_opt_out": true
+      },
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "danger_word_detected",
+            "type": "standard",
+            "title": "Connect to agent",
+            "handlers": [],
+            "resolver": {
+              "type": "fallback"
+            },
+            "variable": "danger_word_detected_variable",
+            "condition": {
+              "entity": "danger_words"
+            },
+            "next_step": "profanity_detected"
+          },
+          {
+            "step": "profanity_detected",
+            "type": "standard",
+            "title": "Show warning",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Please use appropriate language when interacting with the assistant."
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [
+              {
+                "type": "max_hits",
+                "handler": "max_hits_handler",
+                "resolver": {
+                  "type": "fallback"
+                }
+              }
+            ],
+            "max_hits": 2,
+            "resolver": {
+              "type": "end_action"
+            },
+            "variable": "profanity_detected_variable",
+            "condition": {
+              "entity": "profane_words"
+            }
+          }
+        ],
+        "title": "Trigger word detected",
+        "action": "run_always",
+        "boosts": [],
+        "handlers": [],
+        "variables": [
+          {
+            "title": "Profanity detected",
+            "variable": "danger_word_detected_variable",
+            "data_type": "any"
+          },
+          {
+            "title": "Profane word detected",
+            "variable": "profanity_detected_variable",
+            "data_type": "any"
+          }
+        ],
+        "next_action": "anything_else"
+      },
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "step_001",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": "I'm afraid I don't understand. Please rephrase your question."
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "end_action"
+            },
+            "variable": "step_001",
+            "condition": {
+              "lte": [
+                {
+                  "system_variable": "no_action_matches_count"
+                },
+                {
+                  "scalar": 3
+                }
+              ]
+            },
+            "next_step": "step_002"
+          },
+          {
+            "step": "step_002",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "invoke_another_action_and_end",
+              "invoke_action": {
+                "action": "fallback",
+                "policy": "default",
+                "parameters": null,
+                "result_variable": "step_002_result_1",
+                "ignore_end_action_steps": false
+              }
+            },
+            "variable": "step_002",
+            "condition": {
+              "gt": [
+                {
+                  "system_variable": "no_action_matches_count"
+                },
+                {
+                  "scalar": 3
+                }
+              ]
+            }
+          }
+        ],
+        "title": "No matches",
+        "action": "anything_else",
+        "boosts": [],
+        "handlers": [],
+        "condition": {
+          "expression": "anything_else"
+        },
+        "variables": [
+          {
+            "title": "I am afraid I do not understand what you are asking, please re-p",
+            "variable": "step_001",
+            "data_type": "any"
+          },
+          {
+            "variable": "step_002",
+            "data_type": "any"
+          },
+          {
+            "variable": "step_002_result_1",
+            "data_type": "any"
+          }
+        ],
+        "disambiguation_opt_out": true
+      },
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "step_001",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Hi! I’m your reading buddy."
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential",
+                  "repeat_on_reprompt": false
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_001",
+            "next_step": "step_867"
+          },
+          {
+            "step": "step_867",
+            "type": "standard",
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_867"
+          }
+        ],
+        "title": "Greet customer",
+        "action": "welcome",
+        "boosts": [],
+        "handlers": [],
+        "condition": {
+          "expression": "welcome"
+        },
+        "variables": [
+          {
+            "title": "Hi! I’m your reading buddy.",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_001",
+            "data_type": "any"
+          },
+          {
+            "title": "No response",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_867",
+            "data_type": "any"
+          }
+        ],
+        "next_action": "action_44555",
+        "disambiguation_opt_out": true
+      },
+      {
+        "type": "standard",
+        "steps": [
+          {
+            "step": "step_727",
+            "type": "standard",
+            "title": "ask",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "What type of book you want to read?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential",
+                  "repeat_on_reprompt": false
+                },
+                {
+                  "options": [
+                    {
+                      "label": "By Genre",
+                      "value": {
+                        "input": {
+                          "text": "By Genre"
+                        }
+                      }
+                    },
+                    {
+                      "label": "By Mood ",
+                      "value": {
+                        "input": {
+                          "text": "By Mood "
+                        }
+                      }
+                    },
+                    {
+                      "label": "By Author",
+                      "value": {
+                        "input": {
+                          "text": "By Author"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Random Surprise ",
+                      "value": {
+                        "input": {
+                          "text": "Random Surprise "
+                        }
+                      }
+                    },
+                    {
+                      "label": "For Kids",
+                      "value": {
+                        "input": {
+                          "text": "For Kids"
+                        }
+                      }
+                    }
+                  ],
+                  "response_type": "option",
+                  "repeat_on_reprompt": true
+                }
+              ]
+            },
+            "handlers": [
+              {
+                "type": "not_found",
+                "title": "validation_not_found_handler",
+                "output": {
+                  "generic": [
+                    {
+                      "values": [
+                        {
+                          "text_expression": {
+                            "concat": [
+                              {
+                                "scalar": "I didn't catch that. Select a valid option:"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "response_type": "text",
+                      "selection_policy": "incremental"
+                    }
+                  ]
+                },
+                "handler": "validation_not_found_handler",
+                "resolver": {
+                  "type": "prompt_again"
+                },
+                "next_handler": "validation_not_found_max_tries_handler"
+              },
+              {
+                "type": "not_found_max_tries",
+                "title": "validation_not_found_max_tries_handler",
+                "handler": "validation_not_found_max_tries_handler",
+                "resolver": {
+                  "type": "fallback"
+                }
+              }
+            ],
+            "question": {
+              "entity": "entity_18615",
+              "max_tries": 3
+            },
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_727",
+            "next_step": "step_772"
+          },
+          {
+            "step": "step_772",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Choose your Genre."
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential",
+                  "repeat_on_reprompt": false
+                },
+                {
+                  "options": [
+                    {
+                      "label": "Fiction",
+                      "value": {
+                        "input": {
+                          "text": "Fiction"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Non-Fiction",
+                      "value": {
+                        "input": {
+                          "text": "Non-Fiction"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Mystery/Thriller/Suspense",
+                      "value": {
+                        "input": {
+                          "text": "Mystery/Thriller/Suspense"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Fantasy",
+                      "value": {
+                        "input": {
+                          "text": "Fantasy"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Sci-Fi",
+                      "value": {
+                        "input": {
+                          "text": "Sci-Fi"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Romance",
+                      "value": {
+                        "input": {
+                          "text": "Romance"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Historical Fiction",
+                      "value": {
+                        "input": {
+                          "text": "Historical Fiction"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Biography/Autobiography",
+                      "value": {
+                        "input": {
+                          "text": "Biography/Autobiography"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Self Help/ Personal Development",
+                      "value": {
+                        "input": {
+                          "text": "Self Help/ Personal Development"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Philosophy",
+                      "value": {
+                        "input": {
+                          "text": "Philosophy"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Religion",
+                      "value": {
+                        "input": {
+                          "text": "Religion"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Horror",
+                      "value": {
+                        "input": {
+                          "text": "Horror"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Drama",
+                      "value": {
+                        "input": {
+                          "text": "Drama"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Crime",
+                      "value": {
+                        "input": {
+                          "text": "Crime"
+                        }
+                      }
+                    },
+                    {
+                      "label": "comedy",
+                      "value": {
+                        "input": {
+                          "text": "comedy"
+                        }
+                      }
+                    }
+                  ],
+                  "response_type": "option",
+                  "repeat_on_reprompt": true
+                }
+              ]
+            },
+            "handlers": [
+              {
+                "type": "not_found",
+                "title": "validation_not_found_handler",
+                "output": {
+                  "generic": [
+                    {
+                      "values": [
+                        {
+                          "text_expression": {
+                            "concat": [
+                              {
+                                "scalar": "I didn't catch that. Select a valid option:"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "response_type": "text",
+                      "selection_policy": "incremental"
+                    }
+                  ]
+                },
+                "handler": "validation_not_found_handler",
+                "resolver": {
+                  "type": "prompt_again"
+                },
+                "next_handler": "validation_not_found_max_tries_handler"
+              },
+              {
+                "type": "not_found_max_tries",
+                "title": "validation_not_found_max_tries_handler",
+                "handler": "validation_not_found_max_tries_handler",
+                "resolver": {
+                  "type": "fallback"
+                }
+              }
+            ],
+            "question": {
+              "entity": "entity_5255",
+              "max_tries": 3
+            },
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_772",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_727"
+                },
+                {
+                  "value": "By Genre",
+                  "from_entity": "entity_18615"
+                }
+              ]
+            },
+            "next_step": "step_307"
+          },
+          {
+            "step": "step_307",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Good Omens – Neil Gaiman & Terry Pratchett\n  - The Hitchhiker’s Guide to the Galaxy – Douglas Adams\n  - Catch-22 – Joseph Heller\n  - Three Men in a Boat – Jerome K. Jerome\n  - Bossypants – Tina Fey"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_307",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "comedy",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_779"
+          },
+          {
+            "step": "step_779",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- The Godfather – Mario Puzo\n- The Silence of the Lambs – Thomas Harris\n- In Cold Blood – Truman Capote\n- Mystic River – Dennis Lehane\n- Gone Baby Gone – Dennis Lehane"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_779",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Crime",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_439"
+          },
+          {
+            "step": "step_439",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- A Streetcar Named Desire – Tennessee Williams\n- Death of a Salesman – Arthur Miller\n- Hamlet – William Shakespeare\n- The Crucible – Arthur Miller\n- Romeo and Juliet – William Shakespeare"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_439",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Drama",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_252"
+          },
+          {
+            "step": "step_252",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "1. The Shining – Stephen King\n  2. IT – Stephen King\n  3. The Haunting of Hill House – Shirley Jackson\n  4. Bird Box – Josh Malerman\n  5. House of Leaves – Mark Z. Danielewski"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_252",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Horror",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_804"
+          },
+          {
+            "step": "step_804",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- The Bhagavad Gita – Vyasa\n- Bible (King James Version)\n- Quran – Translations by various scholars\n- The Tao Te Ching – Lao Tzu\n- The God Delusion – Richard Dawkins"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_804",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Religion",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_929"
+          },
+          {
+            "step": "step_929",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- The Republic – Plato\n- On Liberty – John Stuart Mill\n- The Social Contract – Jean-Jacques Rousseau\n- Justice: What’s the Right Thing to Do? – Michael J. Sandel\n- Meditations – Marcus Aurelius"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_929",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Philosophy",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_987"
+          },
+          {
+            "step": "step_987",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Atomic Habits – James Clear\n- The 7 Habits of Highly Effective People – Stephen R. Covey\n- How to Win Friends and Influence People – Dale Carnegie\n- The Subtle Art of Not Giving a F*ck – Mark Manson\n- Deep Work – Cal Newport"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_987",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Self Help/ Personal Development",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_477"
+          },
+          {
+            "step": "step_477",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Long Walk to Freedom – Nelson Mandela\n- The Story of My Experiments with Truth – Mahatma Gandhi\n- Steve Jobs – Walter Isaacson\n- Educated – Tara Westover\n- Becoming – Michelle Obama"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_477",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Biography/Autobiography",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_355"
+          },
+          {
+            "step": "step_355",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- The Book Thief – Markus Zusak\n- The Nightingale – Kristin Hannah\n- All the Light We Cannot See – Anthony Doerr\n- Memoirs of a Geisha – Arthur Golden\n- The Pillars of the Earth – Ken Follett"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_355",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Historical Fiction",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_875"
+          },
+          {
+            "step": "step_875",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Pride and Prejudice – Jane Austen\n- The Fault in Our Stars – John Green\n- Twilight – Stephenie Meyer\n- 2 States: The Story of My Marriage – Chetan Bhagat\n- Jane Eyre – Charlotte Brontë"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_875",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Romance",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_106"
+          },
+          {
+            "step": "step_106",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Dune – Frank Herbert\n- Neuromancer – William Gibson\n- Snow Crash – Neal Stephenson\n- Ender’s Game – Orson Scott Card\n- The Martian – Andy Weir"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_106",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Sci-Fi",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_563"
+          },
+          {
+            "step": "step_563",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- The Hobbit – J.R.R. Tolkien\n- Harry Potter and the Sorcerer’s Stone – J.K. Rowling\n- A Game of Thrones – George R.R. Martin\n- The Name of the Wind – Patrick Rothfuss\n- Mistborn – Brandon Sanderson"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_563",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Fantasy",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_815"
+          },
+          {
+            "step": "step_815",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- The Da Vinci Code – Dan Brown\n  - Gone Girl – Gillian Flynn\n  - The Girl with the Dragon Tattoo – Stieg Larsson\n  - And Then There Were None – Agatha Christie\n  - Sherlock Holmes: The Complete Novels & Stories – Arthur Conan Doyle"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_815",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Mystery/Thriller/Suspense",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_614"
+          },
+          {
+            "step": "step_614",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Sapiens: A Brief History of Humankind – Yuval Noah Harari\n- Homo Deus: A Brief History of Tomorrow – Yuval Noah Harari\n- Educated – Tara Westover\n- Becoming – Michelle Obama\n- The Power of Now – Eckhart Tolle"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_614",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Non-Fiction",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_175"
+          },
+          {
+            "step": "step_175",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- To Kill a Mockingbird – Harper Lee\n- Pride and Prejudice – Jane Austen\n- The Great Gatsby – F. Scott Fitzgerald\n- Jane Eyre – Charlotte Brontë\n- Crime and Punishment – Fyodor Dostoevsky"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_175",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_772"
+                },
+                {
+                  "value": "Fiction",
+                  "from_entity": "entity_5255"
+                }
+              ]
+            },
+            "next_step": "step_586"
+          },
+          {
+            "step": "step_586",
+            "type": "standard",
+            "title": "ask4",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Choose your mood."
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential",
+                  "repeat_on_reprompt": false
+                },
+                {
+                  "options": [
+                    {
+                      "label": "Happy / Uplifting Mood",
+                      "value": {
+                        "input": {
+                          "text": "Happy / Uplifting Mood"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Adventure / Excited Mood",
+                      "value": {
+                        "input": {
+                          "text": "Adventure / Excited Mood"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Thoughtful / Reflective Mood",
+                      "value": {
+                        "input": {
+                          "text": "Thoughtful / Reflective Mood"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Inspirational / Motivated Mood",
+                      "value": {
+                        "input": {
+                          "text": "Inspirational / Motivated Mood"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Mystery / Suspense Mood",
+                      "value": {
+                        "input": {
+                          "text": "Mystery / Suspense Mood"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Romantic / Love Mood",
+                      "value": {
+                        "input": {
+                          "text": "Romantic / Love Mood"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Kids / Fun Mood",
+                      "value": {
+                        "input": {
+                          "text": "Kids / Fun Mood"
+                        }
+                      }
+                    }
+                  ],
+                  "response_type": "option",
+                  "repeat_on_reprompt": true
+                }
+              ]
+            },
+            "handlers": [
+              {
+                "type": "not_found",
+                "title": "validation_not_found_handler",
+                "output": {
+                  "generic": [
+                    {
+                      "values": [
+                        {
+                          "text_expression": {
+                            "concat": [
+                              {
+                                "scalar": "I didn't catch that. Select a valid option:"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "response_type": "text",
+                      "selection_policy": "incremental"
+                    }
+                  ]
+                },
+                "handler": "validation_not_found_handler",
+                "resolver": {
+                  "type": "prompt_again"
+                },
+                "next_handler": "validation_not_found_max_tries_handler"
+              },
+              {
+                "type": "not_found_max_tries",
+                "title": "validation_not_found_max_tries_handler",
+                "handler": "validation_not_found_max_tries_handler",
+                "resolver": {
+                  "type": "fallback"
+                }
+              }
+            ],
+            "question": {
+              "entity": "entity_15971",
+              "max_tries": 3
+            },
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_586",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_727"
+                },
+                {
+                  "value": "By Mood ",
+                  "from_entity": "entity_18615"
+                }
+              ]
+            },
+            "next_step": "step_305"
+          },
+          {
+            "step": "step_305",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Charlotte’s Web – E.B. White\n- The Cat in the Hat – Dr. Seuss\n- Charlie and the Chocolate Factory – Roald Dahl\n- Coraline – Neil Gaiman\n- The BFG – Roald Dahl"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_305",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_586"
+                },
+                {
+                  "value": "Kids / Fun Mood",
+                  "from_entity": "entity_15971"
+                }
+              ]
+            },
+            "next_step": "step_401"
+          },
+          {
+            "step": "step_401",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Pride and Prejudice – Jane Austen\n- The Fault in Our Stars – John Green\n- Twilight – Stephenie Meyer\n- 2 States – Chetan Bhagat\n- Jane Eyre – Charlotte Brontë"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_401",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_586"
+                },
+                {
+                  "value": "Romantic / Love Mood",
+                  "from_entity": "entity_15971"
+                }
+              ]
+            },
+            "next_step": "step_506"
+          },
+          {
+            "step": "step_506",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "1. The Da Vinci Code – Dan Brown\n  2. Gone Girl – Gillian Flynn\n  3. The Girl with the Dragon Tattoo – Stieg Larsson\n  4. Sherlock Holmes – Arthur Conan Doyle\n  5. And Then There Were None – Agatha Christie"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_506",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_586"
+                },
+                {
+                  "value": "Mystery / Suspense Mood",
+                  "from_entity": "entity_15971"
+                }
+              ]
+            },
+            "next_step": "step_375"
+          },
+          {
+            "step": "step_375",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Atomic Habits – James Clear\n- The 7 Habits of Highly Effective People – Stephen R. Covey\n- Grit – Angela Duckworth\n- Deep Work – Cal Newport\n- How to Win Friends and Influence People – Dale Carnegie"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_375",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_586"
+                },
+                {
+                  "value": "Inspirational / Motivated Mood",
+                  "from_entity": "entity_15971"
+                }
+              ]
+            },
+            "next_step": "step_968"
+          },
+          {
+            "step": "step_968",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "1. Sapiens: A Brief History of Humankind – Yuval Noah Harari\n  2. Man’s Search for Meaning – Viktor Frankl\n  3. The Power of Now – Eckhart Tolle\n  4. Thinking, Fast and Slow – Daniel Kahneman\n  5. 21 Lessons for the 21st Century – Yuval Noah Harari"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_968",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_586"
+                },
+                {
+                  "value": "Thoughtful / Reflective Mood",
+                  "from_entity": "entity_15971"
+                }
+              ]
+            },
+            "next_step": "step_782"
+          },
+          {
+            "step": "step_782",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- The Hobbit – J.R.R. Tolkien\n- Percy Jackson and the Olympians: The Lightning Thief – Rick Riordan\n- Harry Potter and the Sorcerer’s Stone – J.K. Rowling\n- The Hunger Games – Suzanne Collins\n- How to Train Your Dragon – Cressida Cowell"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_782",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_586"
+                },
+                {
+                  "value": "Adventure / Excited Mood",
+                  "from_entity": "entity_15971"
+                }
+              ]
+            },
+            "next_step": "step_554"
+          },
+          {
+            "step": "step_554",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- The Alchemist – Paulo Coelho\n- Matilda – Roald Dahl\n- The Secret Garden – Frances Hodgson Burnett\n- Winnie-the-Pooh – A.A. Milne\n- Little Women – Louisa May Alcott"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_554",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_586"
+                },
+                {
+                  "value": "Happy / Uplifting Mood",
+                  "from_entity": "entity_15971"
+                }
+              ]
+            },
+            "next_step": "step_607"
+          },
+          {
+            "step": "step_607",
+            "type": "standard",
+            "title": "ask3",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Choose an Author."
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential",
+                  "repeat_on_reprompt": false
+                },
+                {
+                  "options": [
+                    {
+                      "label": "J.K. Rowling",
+                      "value": {
+                        "input": {
+                          "text": "J.K. Rowling"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Roald Dahl",
+                      "value": {
+                        "input": {
+                          "text": "Roald Dahl"
+                        }
+                      }
+                    },
+                    {
+                      "label": "George Orwell",
+                      "value": {
+                        "input": {
+                          "text": "George Orwell"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Jane Austen",
+                      "value": {
+                        "input": {
+                          "text": "Jane Austen"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Neil Gaiman",
+                      "value": {
+                        "input": {
+                          "text": "Neil Gaiman"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Rick Riordan",
+                      "value": {
+                        "input": {
+                          "text": "Rick Riordan"
+                        }
+                      }
+                    },
+                    {
+                      "label": "E.B. White",
+                      "value": {
+                        "input": {
+                          "text": "E.B. White"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Khaled Hosseini",
+                      "value": {
+                        "input": {
+                          "text": "Khaled Hosseini"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Yuval Noah Harari",
+                      "value": {
+                        "input": {
+                          "text": "Yuval Noah Harari"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Dr. Seuss",
+                      "value": {
+                        "input": {
+                          "text": "Dr. Seuss"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Munshi Premchand",
+                      "value": {
+                        "input": {
+                          "text": "Munshi Premchand"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Harivansh Rai Bachchan",
+                      "value": {
+                        "input": {
+                          "text": "Harivansh Rai Bachchan"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Mahadevi Verma",
+                      "value": {
+                        "input": {
+                          "text": "Mahadevi Verma"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Ramdhari Singh Dinkar",
+                      "value": {
+                        "input": {
+                          "text": "Ramdhari Singh Dinkar"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Subhadra Kumari Chauhan",
+                      "value": {
+                        "input": {
+                          "text": "Subhadra Kumari Chauhan"
+                        }
+                      }
+                    },
+                    {
+                      "label": "Chetan Bhagat",
+                      "value": {
+                        "input": {
+                          "text": "Chetan Bhagat"
+                        }
+                      }
+                    }
+                  ],
+                  "response_type": "option",
+                  "repeat_on_reprompt": true
+                }
+              ]
+            },
+            "handlers": [
+              {
+                "type": "not_found",
+                "title": "validation_not_found_handler",
+                "output": {
+                  "generic": [
+                    {
+                      "values": [
+                        {
+                          "text_expression": {
+                            "concat": [
+                              {
+                                "scalar": "I didn't catch that. Select a valid option:"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "response_type": "text",
+                      "selection_policy": "incremental"
+                    }
+                  ]
+                },
+                "handler": "validation_not_found_handler",
+                "resolver": {
+                  "type": "prompt_again"
+                },
+                "next_handler": "validation_not_found_max_tries_handler"
+              },
+              {
+                "type": "not_found_max_tries",
+                "title": "validation_not_found_max_tries_handler",
+                "handler": "validation_not_found_max_tries_handler",
+                "resolver": {
+                  "type": "fallback"
+                }
+              }
+            ],
+            "question": {
+              "entity": "entity_23296",
+              "max_tries": 3
+            },
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_607",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_727"
+                },
+                {
+                  "value": "By Author",
+                  "from_entity": "entity_18615"
+                }
+              ]
+            },
+            "next_step": "step_580"
+          },
+          {
+            "step": "step_580",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Five Point Someone\n- One Night @ the Call Center\n- The 3 Mistakes of My Life\n- 2 States: The Story of My Marriage\n- Revolution 2020\n- Half Girlfriend\n- What Young India Wants\n- India Positive"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_580",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Chetan Bhagat",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_757"
+          },
+          {
+            "step": "step_757",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Veerangana (poetry collection)\n- Rashmirathi (patriotic poems)\n- Geet Sangrah (poetry compilation)\n- Kavi Pratibha (essays on poetry)"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_757",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Subhadra Kumari Chauhan",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_293"
+          },
+          {
+            "step": "step_293",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Rashmirathi\n- Kurukshetra\n- Parashuram Ki Prateeksha\n- Urvashi"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_293",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Ramdhari Singh Dinkar",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_527"
+          },
+          {
+            "step": "step_527",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Yama\n- Neelkanth\n- Nihar\n- Sandhya Geet"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_527",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Mahadevi Verma",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_508"
+          },
+          {
+            "step": "step_508",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Madhushala\n- Madhubala\n- Agneepath\n- Neend Ka Nirman"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_508",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Harivansh Rai Bachchan",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_225"
+          },
+          {
+            "step": "step_225",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Godaan\n- Nirmala\n- Gaban\n- Karmabhoomi"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "context": {
+              "variables": []
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_225",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Munshi Premchand",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_541"
+          },
+          {
+            "step": "step_541",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- The Cat in the Hat\n- Green Eggs and Ham\n- Horton Hears a Who!\n- How the Grinch Stole Christmas!"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_541",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Dr. Seuss",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_365"
+          },
+          {
+            "step": "step_365",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Sapiens: A Brief History of Humankind\n- Homo Deus: A Brief History of Tomorrow\n- 21 Lessons for the 21st Century\n- Money: The True Story of a Made-Up Thing"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_365",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Yuval Noah Harari",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_776"
+          },
+          {
+            "step": "step_776",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- The Kite Runner\n- A Thousand Splendid Suns\n- And the Mountains Echoed\n- Sea Prayer"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_776",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Khaled Hosseini",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_267"
+          },
+          {
+            "step": "step_267",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Charlotte’s Web\n- Stuart Little\n- The Trumpet of the Swan\n- One Man’s Meat"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_267",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "E.B. White",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_600"
+          },
+          {
+            "step": "step_600",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- The Lightning Thief (Percy Jackson and the Olympians #1)\n- The Sea of Monsters (Percy Jackson and the Olympians #2)\n- The Titan’s Curse (Percy Jackson and the Olympians #3)\n- The Battle of the Labyrinth (Percy Jackson and the Olympians #4)"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_600",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Rick Riordan",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_996"
+          },
+          {
+            "step": "step_996",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Good Omens (with Terry Pratchett)\n- Coraline\n- American Gods\n- The Graveyard Book"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_996",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Neil Gaiman",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_118"
+          },
+          {
+            "step": "step_118",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Pride and Prejudice\n- Sense and Sensibility\n- Emma\n- Mansfield Park"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_118",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Jane Austen",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_742"
+          },
+          {
+            "step": "step_742",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- 1984\n- Animal Farm\n- Homage to Catalonia\n- Burmese Days"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_742",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "George Orwell",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_173"
+          },
+          {
+            "step": "step_173",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Charlie and the Chocolate Factory\n- Matilda\n- James and the Giant Peach\n- The BFG"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_173",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "Roald Dahl",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_670"
+          },
+          {
+            "step": "step_670",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Harry Potter and the Sorcerer’s Stone\n  - Harry Potter and the Chamber of Secrets\n  - Harry Potter and the Prisoner of Azkaban\n  - Harry Potter and the Goblet of Fire"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_670",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_607"
+                },
+                {
+                  "value": "J.K. Rowling",
+                  "from_entity": "entity_23296"
+                }
+              ]
+            },
+            "next_step": "step_714"
+          },
+          {
+            "step": "step_714",
+            "type": "standard",
+            "title": "ask2",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Charlotte’s Web – E.B. White (Children’s Classic)\n  - The Very Hungry Caterpillar – Eric Carle (Picture Book)\n  - Matilda – Roald Dahl (Children’s Fiction)\n  - Harry Potter and the Sorcerer’s Stone – J.K. Rowling (Fantasy)\n  - Alice’s Adventures in Wonderland – Lewis Carroll (Fantasy / Classic)\n  - The Cat in the Hat – Dr. Seuss (Picture Book / Early Reader)\n  -"
+                          },
+                          {
+                            "scalar": " The Secret Garden – Frances Hodgson Burnett (Children’s Classic)\n  - Winnie-the-Pooh – A.A. Milne (Children’s Classic)\n  - Charlie and the Chocolate Factory – Roald Dahl (Children’s Fiction)\n  - Diary of a Wimpy Kid – Jeff Kinney (Humor / Middle Grade)\n  - Where the Wild Things Are – Maurice Sendak (Picture Book)\n  - Pippi Longstocking – Astrid Lindgren (Children’s Fiction)\n  -"
+                          },
+                          {
+                            "scalar": " The BFG – Roald Dahl (Fantasy / Adventure)\n  - Percy Jackson and the Olympians: The Lightning Thief – Rick Riordan (Fantasy / Adventure)\n  - Anne of Green Gables – L.M. Montgomery (Classic / Coming-of-Age)\n\nwant more book suggestions?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential",
+                  "repeat_on_reprompt": false
+                },
+                {
+                  "options": [
+                    {
+                      "label": "Yes",
+                      "value": {
+                        "input": {
+                          "text": "Yes"
+                        }
+                      }
+                    },
+                    {
+                      "label": "No",
+                      "value": {
+                        "input": {
+                          "text": "No"
+                        }
+                      }
+                    }
+                  ],
+                  "response_type": "option",
+                  "repeat_on_reprompt": true
+                }
+              ]
+            },
+            "handlers": [
+              {
+                "type": "not_found",
+                "title": "validation_not_found_handler",
+                "output": {
+                  "generic": [
+                    {
+                      "values": [
+                        {
+                          "text_expression": {
+                            "concat": [
+                              {
+                                "scalar": "I didn't catch that. Select a valid option:"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "response_type": "text",
+                      "selection_policy": "incremental"
+                    }
+                  ]
+                },
+                "handler": "validation_not_found_handler",
+                "resolver": {
+                  "type": "prompt_again"
+                },
+                "next_handler": "validation_not_found_max_tries_handler"
+              },
+              {
+                "type": "not_found_max_tries",
+                "title": "validation_not_found_max_tries_handler",
+                "handler": "validation_not_found_max_tries_handler",
+                "resolver": {
+                  "type": "fallback"
+                }
+              }
+            ],
+            "question": {
+              "entity": "entity_40055",
+              "max_tries": 3
+            },
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_714",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_727"
+                },
+                {
+                  "value": "For Kids",
+                  "from_entity": "entity_18615"
+                }
+              ]
+            },
+            "next_step": "step_468"
+          },
+          {
+            "step": "step_468",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Horton Hears a Who! – Dr. Seuss (Picture Book)\n- Green Eggs and Ham – Dr. Seuss (Early Reader)\n- The Tale of Peter Rabbit – Beatrix Potter (Children’s Classic)\n- Coraline – Neil Gaiman (Fantasy / Middle Grade)\n- Holes – Louis Sachar (Adventure / Middle Grade)\n- The Jungle Book – Rudyard Kipling (Classic / Adventure)\n- How to Train Your Dragon – Cressida Cowell (Fantasy / Adventure)\n-"
+                          },
+                          {
+                            "scalar": " The Adventures of Tom Sawyer – Mark Twain (Classic / Coming-of-Age)\n- Goosebumps: Welcome to Dead House – R.L. Stine (Horror / Middle Grade)\n- The Little Prince – Antoine de Saint-Exupéry (Classic / Fantasy)\n- James and the Giant Peach – Roald Dahl (Fantasy / Children’s Fiction)\n- A Wrinkle in Time – Madeleine L’Engle (Fantasy / Sci-Fi)\n- Stuart Little – E.B. White (Children’s Classic)\n-"
+                          },
+                          {
+                            "scalar": " The Wind in the Willows – Kenneth Grahame (Classic / Adventure)\n- Mary Poppins – P.L. Travers (Fantasy / Classic)"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_468",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_714"
+                },
+                {
+                  "value": "Yes",
+                  "from_entity": "entity_40055"
+                }
+              ]
+            },
+            "next_step": "step_247"
+          },
+          {
+            "step": "step_247",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Thanks for visiting."
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_247",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_714"
+                },
+                {
+                  "value": "No",
+                  "from_entity": "entity_40055"
+                }
+              ]
+            },
+            "next_step": "step_425"
+          },
+          {
+            "step": "step_425",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- The Hobbit – J.R.R. Tolkien (Fantasy / Adventure)\n    - Atomic Habits – James Clear (Self-Help / Productivity)\n    - The Kite Runner – Khaled Hosseini (Contemporary / Historical Fiction)\n    - Dune – Frank Herbert (Science Fiction)\n    - Sapiens: A Brief History of Humankind – Yuval Noah Harari (History / Anthropology)\n    - Man’s Search for Meaning – Viktor Frankl (Psychology / Memoir)\n    -"
+                          },
+                          {
+                            "scalar": " The Great Gatsby – F. Scott Fitzgerald (Classic / Tragedy)\n    - Good Omens – Neil Gaiman & Terry Pratchett (Fantasy / Comedy)\n    - Thinking, Fast and Slow – Daniel Kahneman (Psychology / Behavioral Science)\n    - Steve Jobs – Walter Isaacson (Biography)\n\n\n\nyou want me to suggest more books?"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential",
+                  "repeat_on_reprompt": false
+                },
+                {
+                  "options": [
+                    {
+                      "label": "Yes",
+                      "value": {
+                        "input": {
+                          "text": "Yes"
+                        }
+                      }
+                    },
+                    {
+                      "label": "No",
+                      "value": {
+                        "input": {
+                          "text": "No"
+                        }
+                      }
+                    }
+                  ],
+                  "response_type": "option",
+                  "repeat_on_reprompt": true
+                }
+              ]
+            },
+            "handlers": [
+              {
+                "type": "not_found",
+                "title": "validation_not_found_handler",
+                "output": {
+                  "generic": [
+                    {
+                      "values": [
+                        {
+                          "text_expression": {
+                            "concat": [
+                              {
+                                "scalar": "I didn't catch that. Select a valid option:"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "response_type": "text",
+                      "selection_policy": "incremental"
+                    }
+                  ]
+                },
+                "handler": "validation_not_found_handler",
+                "resolver": {
+                  "type": "prompt_again"
+                },
+                "next_handler": "validation_not_found_max_tries_handler"
+              },
+              {
+                "type": "not_found_max_tries",
+                "title": "validation_not_found_max_tries_handler",
+                "handler": "validation_not_found_max_tries_handler",
+                "resolver": {
+                  "type": "fallback"
+                }
+              }
+            ],
+            "question": {
+              "entity": "entity_30613",
+              "max_tries": 3
+            },
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_425",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_727"
+                },
+                {
+                  "value": "Random Surprise ",
+                  "from_entity": "entity_18615"
+                }
+              ]
+            },
+            "next_step": "step_186"
+          },
+          {
+            "step": "step_186",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "- Pride and Prejudice – Jane Austen (Classic Romance)\n    - The Hunger Games – Suzanne Collins (Dystopian YA)\n    - Educated – Tara Westover (Memoir)\n    - Crime and Punishment – Fyodor Dostoevsky (Psychological Fiction)\n    - Deep Work – Cal Newport (Self-Help / Productivity)\n    - A Game of Thrones – George R.R. Martin (Fantasy / Epic)\n    - Becoming – Michelle Obama (Memoir / Biography)\n    -"
+                          },
+                          {
+                            "scalar": " Neuromancer – William Gibson (Cyberpunk Sci-Fi)\n    - Justice: What’s the Right Thing to Do? – Michael J. Sandel (Philosophy / Ethics)\n    - The Book Thief – Markus Zusak (Historical Fiction)"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_186",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_425"
+                },
+                {
+                  "value": "Yes",
+                  "from_entity": "entity_30613"
+                }
+              ]
+            },
+            "next_step": "step_189"
+          },
+          {
+            "step": "step_189",
+            "type": "standard",
+            "output": {
+              "generic": [
+                {
+                  "values": [
+                    {
+                      "text_expression": {
+                        "concat": [
+                          {
+                            "scalar": "Thanks for visiting."
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "response_type": "text",
+                  "selection_policy": "sequential"
+                }
+              ]
+            },
+            "handlers": [],
+            "resolver": {
+              "type": "continue"
+            },
+            "variable": "step_189",
+            "condition": {
+              "eq": [
+                {
+                  "variable": "step_425"
+                },
+                {
+                  "value": "No",
+                  "from_entity": "entity_30613"
+                }
+              ]
+            }
+          }
+        ],
+        "title": "chat",
+        "action": "action_44555",
+        "boosts": [],
+        "handlers": [],
+        "condition": {
+          "intent": "action_44555_intent_20926"
+        },
+        "variables": [
+          {
+            "title": "- Dune – Frank Herbert - Neuromancer – William Gibson - Snow Cra",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_106",
+            "data_type": "any"
+          },
+          {
+            "title": "- Pride and Prejudice - Sense and Sensibility - Emma - Mansfield",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_118",
+            "data_type": "any"
+          },
+          {
+            "title": "- Charlie and the Chocolate Factory - Matilda - James and the Gi",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_173",
+            "data_type": "any"
+          },
+          {
+            "title": "- To Kill a Mockingbird – Harper Lee - Pride and Prejudice – Jan",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_175",
+            "data_type": "any"
+          },
+          {
+            "title": "- Pride and Prejudice – Jane Austen (Classic Romance) - The Hung",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_186",
+            "data_type": "any"
+          },
+          {
+            "title": "Thanks for visiting.",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_189",
+            "data_type": "any"
+          },
+          {
+            "title": "- Godaan - Nirmala - Gaban - Karmabhoomi",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_225",
+            "data_type": "any"
+          },
+          {
+            "title": "Thanks for visiting.",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_247",
+            "data_type": "any"
+          },
+          {
+            "title": "1. The Shining – Stephen King 2. IT – Stephen King 3. The Haunti",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_252",
+            "data_type": "any"
+          },
+          {
+            "title": "- Charlotte’s Web - Stuart Little - The Trumpet of the Swan - On",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_267",
+            "data_type": "any"
+          },
+          {
+            "title": "- Rashmirathi - Kurukshetra - Parashuram Ki Prateeksha - Urvashi",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_293",
+            "data_type": "any"
+          },
+          {
+            "title": "- Charlotte’s Web – E.B. White - The Cat in the Hat – Dr. Seuss ",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_305",
+            "data_type": "any"
+          },
+          {
+            "title": "- Good Omens – Neil Gaiman & Terry Pratchett - The Hitchhiker’s ",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_307",
+            "data_type": "any"
+          },
+          {
+            "title": "- The Book Thief – Markus Zusak - The Nightingale – Kristin Hann",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_355",
+            "data_type": "any"
+          },
+          {
+            "title": "- Sapiens: A Brief History of Humankind - Homo Deus: A Brief His",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_365",
+            "data_type": "any"
+          },
+          {
+            "title": "- Atomic Habits – James Clear - The 7 Habits of Highly Effective",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_375",
+            "data_type": "any"
+          },
+          {
+            "title": "- Pride and Prejudice – Jane Austen - The Fault in Our Stars – J",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_401",
+            "data_type": "any"
+          },
+          {
+            "title": "- The Hobbit – J.R.R. Tolkien (Fantasy / Adventure) - Atomic Hab",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_425",
+            "data_type": "any"
+          },
+          {
+            "title": "- A Streetcar Named Desire – Tennessee Williams - Death of a Sal",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_439",
+            "data_type": "any"
+          },
+          {
+            "title": "- Horton Hears a Who! – Dr. Seuss (Picture Book) - Green Eggs an",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_468",
+            "data_type": "any"
+          },
+          {
+            "title": "- Long Walk to Freedom – Nelson Mandela - The Story of My Experi",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_477",
+            "data_type": "any"
+          },
+          {
+            "title": "1. The Da Vinci Code – Dan Brown 2. Gone Girl – Gillian Flynn 3.",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_506",
+            "data_type": "any"
+          },
+          {
+            "title": "- Madhushala - Madhubala - Agneepath - Neend Ka Nirman",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_508",
+            "data_type": "any"
+          },
+          {
+            "title": "- Yama - Neelkanth - Nihar - Sandhya Geet",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_527",
+            "data_type": "any"
+          },
+          {
+            "title": "- The Cat in the Hat - Green Eggs and Ham - Horton Hears a Who! ",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_541",
+            "data_type": "any"
+          },
+          {
+            "title": "- The Alchemist – Paulo Coelho - Matilda – Roald Dahl - The Secr",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_554",
+            "data_type": "any"
+          },
+          {
+            "title": "- The Hobbit – J.R.R. Tolkien - Harry Potter and the Sorcerer’s ",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_563",
+            "data_type": "any"
+          },
+          {
+            "title": "- Five Point Someone - One Night @ the Call Center - The 3 Mista",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_580",
+            "data_type": "any"
+          },
+          {
+            "title": "ask4",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_586",
+            "data_type": "any"
+          },
+          {
+            "title": "- The Lightning Thief (Percy Jackson and the Olympians #1) - The",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_600",
+            "data_type": "any"
+          },
+          {
+            "title": "ask3",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_607",
+            "data_type": "any"
+          },
+          {
+            "title": "- Sapiens: A Brief History of Humankind – Yuval Noah Harari - Ho",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_614",
+            "data_type": "any"
+          },
+          {
+            "title": "- Harry Potter and the Sorcerer’s Stone - Harry Potter and the C",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_670",
+            "data_type": "any"
+          },
+          {
+            "title": "ask2",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_714",
+            "data_type": "any"
+          },
+          {
+            "title": "ask",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_727",
+            "data_type": "any"
+          },
+          {
+            "title": "- 1984 - Animal Farm - Homage to Catalonia - Burmese Days",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_742",
+            "data_type": "any"
+          },
+          {
+            "title": "- Veerangana (poetry collection) - Rashmirathi (patriotic poems)",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_757",
+            "data_type": "any"
+          },
+          {
+            "title": "Choose your Genre.",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_772",
+            "data_type": "any"
+          },
+          {
+            "title": "- The Kite Runner - A Thousand Splendid Suns - And the Mountains",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_776",
+            "data_type": "any"
+          },
+          {
+            "title": "- The Godfather – Mario Puzo - The Silence of the Lambs – Thomas",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_779",
+            "data_type": "any"
+          },
+          {
+            "title": "- The Hobbit – J.R.R. Tolkien - Percy Jackson and the Olympians:",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_782",
+            "data_type": "any"
+          },
+          {
+            "title": "- The Bhagavad Gita – Vyasa - Bible (King James Version) - Quran",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_804",
+            "data_type": "any"
+          },
+          {
+            "title": "- The Da Vinci Code – Dan Brown - Gone Girl – Gillian Flynn - Th",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_815",
+            "data_type": "any"
+          },
+          {
+            "title": "- Pride and Prejudice – Jane Austen - The Fault in Our Stars – J",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_875",
+            "data_type": "any"
+          },
+          {
+            "title": "- The Republic – Plato - On Liberty – John Stuart Mill - The Soc",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_929",
+            "data_type": "any"
+          },
+          {
+            "title": "1. Sapiens: A Brief History of Humankind – Yuval Noah Harari 2. ",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_968",
+            "data_type": "any"
+          },
+          {
+            "title": "- Atomic Habits – James Clear - The 7 Habits of Highly Effective",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_987",
+            "data_type": "any"
+          },
+          {
+            "title": "- Good Omens (with Terry Pratchett) - Coraline - American Gods -",
+            "privacy": {
+              "enabled": false
+            },
+            "variable": "step_996",
+            "data_type": "any"
+          }
+        ],
+        "launch_mode": "learning",
+        "next_action": "fallback",
+        "display_name": "",
+        "topic_switch": {
+          "allowed_from": true,
+          "allowed_into": true,
+          "never_return": false
+        },
+        "disambiguation_opt_out": false
+      }
+    ],
+    "intents": [
+      {
+        "intent": "action_44555_intent_20926",
+        "examples": [
+          {
+            "text": "Suggest me a novel"
+          },
+          {
+            "text": "Recommend me a book"
+          },
+          {
+            "text": "What should I read next?"
+          },
+          {
+            "text": "I’m looking for a good book"
+          },
+          {
+            "text": "Can you suggest something to read"
+          },
+          {
+            "text": "I want to read a new book"
+          },
+          {
+            "text": "hello"
+          },
+          {
+            "text": "Hi"
+          },
+          {
+            "text": "Hey"
+          },
+          {
+            "text": "Hey, can you help me?"
+          },
+          {
+            "text": "I need a book suggestion"
+          }
+        ]
+      },
+      {
+        "intent": "fallback_connect_to_agent",
+        "examples": [
+          {
+            "text": "Agent help"
+          },
+          {
+            "text": "I would like to speak to a human"
+          },
+          {
+            "text": "Can I connect to an agent?"
+          },
+          {
+            "text": "I would like to speak to someone"
+          },
+          {
+            "text": "Call agent"
+          }
+        ],
+        "description": "Please transfer me to an agent"
+      }
+    ],
+    "entities": [
+      {
+        "entity": "entity_17250",
+        "values": [
+          {
+            "type": "patterns",
+            "value": "Regular_expression",
+            "patterns": [
+              "\"^(?:.*[a-z])(?:.*[A-Z])(?:.*\\d)(?:.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$\""
+            ]
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "sys-currency",
+        "values": []
+      },
+      {
+        "entity": "profane_words",
+        "values": [],
+        "fuzzy_match": false
+      },
+      {
+        "entity": "entity_19645",
+        "values": [
+          {
+            "type": "synonyms",
+            "value": "Savings account",
+            "synonyms": [
+              "Savings"
+            ]
+          },
+          {
+            "type": "synonyms",
+            "value": "Checking account",
+            "synonyms": [
+              "Checking"
+            ]
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "sys-yes-no",
+        "values": []
+      },
+      {
+        "entity": "entity_15971",
+        "values": [
+          {
+            "type": "synonyms",
+            "value": "Adventure / Excited Mood",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Happy / Uplifting Mood",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Kids / Fun Mood",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Romantic / Love Mood",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Mystery / Suspense Mood",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Inspirational / Motivated Mood",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Thoughtful / Reflective Mood",
+            "synonyms": []
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "entity_30613",
+        "values": [
+          {
+            "type": "synonyms",
+            "value": "Yes",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "No",
+            "synonyms": []
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "entity_14971",
+        "values": [
+          {
+            "type": "synonyms",
+            "value": "By Author",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "By Genre",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "By Mood",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Random Surprise",
+            "synonyms": []
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "entity_25899",
+        "values": [
+          {
+            "type": "patterns",
+            "value": "Email",
+            "patterns": [
+              "\\b(?:[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*|\"(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21\\x23-\\x5b\\x5d-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])*\")@(?:(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?|\\[(?:(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9]))\\.){3}(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9])|[A-Za-z0-9-]*[A-Za-z0-9]:(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21-\\x5a\\x53-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])+)\\])\\b"
+            ]
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "entity_40055",
+        "values": [
+          {
+            "type": "synonyms",
+            "value": "No",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Yes",
+            "synonyms": []
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "sys-date",
+        "values": []
+      },
+      {
+        "entity": "danger_words",
+        "values": [],
+        "fuzzy_match": false
+      },
+      {
+        "entity": "sys-time",
+        "values": []
+      },
+      {
+        "entity": "entity_5255",
+        "values": [
+          {
+            "type": "synonyms",
+            "value": "comedy",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Fiction",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Non-Fiction",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Mystery/Thriller/Suspense",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Fantasy",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Sci-Fi",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Romance",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Historical Fiction",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Biography/Autobiography",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Self Help/ Personal Development",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Philosophy",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Religion",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Horror",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Drama",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Crime",
+            "synonyms": []
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "sys-number",
+        "values": []
+      },
+      {
+        "entity": "entity_23296",
+        "values": [
+          {
+            "type": "synonyms",
+            "value": "J.K. Rowling",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Subhadra Kumari Chauhan",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Dr. Seuss",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Munshi Premchand",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Harivansh Rai Bachchan",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Mahadevi Verma",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Ramdhari Singh Dinkar",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Chetan Bhagat",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Roald Dahl",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "George Orwell",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Jane Austen",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Neil Gaiman",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Rick Riordan",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "E.B. White",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Khaled Hosseini",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "Yuval Noah Harari",
+            "synonyms": []
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "entity_18615",
+        "values": [
+          {
+            "type": "synonyms",
+            "value": "Random Surprise ",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "By Author",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "By Mood ",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "By Genre",
+            "synonyms": []
+          },
+          {
+            "type": "synonyms",
+            "value": "For Kids",
+            "synonyms": []
+          }
+        ],
+        "fuzzy_match": true
+      },
+      {
+        "entity": "sys-percentage",
+        "values": []
+      }
+    ],
+    "metadata": {
+      "api_version": {
+        "major_version": "v2",
+        "minor_version": "2018-11-08"
+      },
+      "skill": {
+        "counts": {
+          "actions": 5,
+          "intents": 2,
+          "entities": 18,
+          "data_types": 1,
+          "collections": 0,
+          "global_variables": 0
+        }
+      }
+    },
+    "variables": [],
+    "data_types": [
+      {
+        "title": "Book selection",
+        "entity": "entity_14971",
+        "response": {
+          "options": [
+            {
+              "label": "By Genre",
+              "value": {
+                "input": {
+                  "text": "By Genre"
+                }
+              }
+            },
+            {
+              "label": "By Mood",
+              "value": {
+                "input": {
+                  "text": "By Mood"
+                }
+              }
+            },
+            {
+              "label": "By Author",
+              "value": {
+                "input": {
+                  "text": "By Author"
+                }
+              }
+            },
+            {
+              "label": "Random Surprise",
+              "value": {
+                "input": {
+                  "text": "Random Surprise"
+                }
+              }
+            }
+          ],
+          "response_type": "option"
+        },
+        "data_type": "data-type_8479"
+      }
+    ],
+    "collections": [],
+    "counterexamples": [],
+    "system_settings": {
+      "nlp": {
+        "model": "latest"
+      },
+      "variable": {
+        "format": {
+          "time": {
+            "pattern": "short"
+          },
+          "currency": {
+            "fraction_digits": 2
+          }
+        }
+      },
+      "off_topic": {
+        "enabled": true
+      },
+      "auto_learn": {
+        "apply": true
+      },
+      "topic_switch": {
+        "enabled": true,
+        "messages": {
+          "enable_confirmation": true,
+          "confirmation_failure": {
+            "generic": [
+              {
+                "values": [
+                  {
+                    "text_expression": {
+                      "concat": [
+                        {
+                          "scalar": "I'm sorry, I did not catch that, please confirm."
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "response_type": "text",
+                "selection_policy": "sequential"
+              }
+            ]
+          },
+          "confirmation_request": {
+            "generic": [
+              {
+                "values": [
+                  {
+                    "text_expression": {
+                      "concat": [
+                        {
+                          "scalar": "Do you want to continue with the previous topic: "
+                        },
+                        {
+                          "system_variable": "digressed_from"
+                        },
+                        {
+                          "scalar": "?"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "response_type": "text",
+                "selection_policy": "sequential"
+              },
+              {
+                "options": [
+                  {
+                    "label": "Yes",
+                    "value": {
+                      "input": {
+                        "text": "Yes"
+                      }
+                    }
+                  },
+                  {
+                    "label": "No",
+                    "value": {
+                      "input": {
+                        "text": "No"
+                      }
+                    }
+                  }
+                ],
+                "response_type": "option",
+                "repeat_on_reprompt": true
+              }
+            ]
+          }
+        },
+        "max_tries": 3
+      },
+      "generative_ai": {
+        "model_id": "ibm/granite-3-8b-instruct",
+        "hap_filter": {
+          "output": {
+            "enabled": true
+          }
+        }
+      },
+      "disambiguation": {
+        "prompt": "Did you mean:",
+        "enabled": true,
+        "randomize": true,
+        "max_suggestions": 5,
+        "suggestion_text_policy": "title",
+        "none_of_the_above_prompt": "None of the above",
+        "use_connect_to_support_prompt": "Connect to support",
+        "single_answer_clarification_prompt": "Something else"
+      },
+      "search_routing": {
+        "target": "conversational_search"
+      },
+      "spelling_auto_correct": true
+    },
+    "learning_opt_out": false,
+    "language": "en"
+  },
+  "description": "created for assistant 76807223-fc21-4d9f-a934-c17b85829d96",
+  "dialog_settings": {
+    "source_assistant": "5da77cae-e613-4b2b-bef5-97e37a7689df"
+  },
+  "created": "2025-10-02T08:45:14.941Z",
+  "updated": "2025-10-02T08:45:14.941Z",
+  "snapshot": "1",
+  "assistant_id": "76807223-fc21-4d9f-a934-c17b85829d96",
+  "assistant_references": [
+    {
+      "name": "Book Bot",
+      "assistant_id": "5da77cae-e613-4b2b-bef5-97e37a7689df",
+      "skill_reference": "actions skill"
+    }
+  ]
+}
